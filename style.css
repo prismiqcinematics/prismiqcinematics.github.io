@@ -1,5 +1,6 @@
 @font-face { font-family: Anton; src: url("fonts/anton.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: Bricolage; src: url("fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: Abril; src: url("fonts/abril.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --ink: #000;
@@ -19,7 +20,7 @@ a, button { touch-action: manipulation; }
 nav a:active, .brand:active, .insta:active, .motion:active { opacity: .6; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-h2 { font-size: clamp(2.5rem, 6vw, 6.5rem); font-weight: 800; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+h2 { font: 400 clamp(2.75rem, 6.6vw, 7rem)/1 Abril, Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
 
 .btn { display: inline-flex; align-items: center; height: 3.5rem; padding: 0 1.75rem; border-radius: 99px; background: var(--leaf); color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .2s ease, transform .16s var(--out); }
 .btn:active { transform: scale(.97); }
@@ -32,8 +33,10 @@ h2 { font-size: clamp(2.5rem, 6vw, 6.5rem); font-weight: 800; line-height: .95; 
 nav { display: flex; gap: clamp(.9rem, 2vw, 1.75rem); }
 nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 
+main { background: var(--pale); } /* no dark hairline where two pale sections meet */
+
 /* Opening */
-.scene { height: 320vh; }
+.scene { height: 320vh; background: var(--ink); }
 .stick { --under: calc(100lvh - 100svh); /* the strip behind a phone browser's address bar */
   position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .light { position: absolute; inset: 0; background: var(--pale); opacity: 0; will-change: opacity; }
@@ -48,8 +51,8 @@ nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-dec
 .founder img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 43% 50%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .founder .real { transform: rotateY(180deg); }
 .phones { position: absolute; inset: 0 0 var(--under); perspective: 1600px; transform: translateY(105%); } /* waits below the screen until you scroll */
-.phone { --h: min(78svh, 150vw); position: absolute; left: 50%; top: 51.5%; height: var(--h); aspect-ratio: 9 / 17.4; margin: calc(var(--h) / -2) 0 0 calc(var(--h) * -9 / 34.8); transform: scale(.8); will-change: transform; transform-style: preserve-3d; }
-.phone .card { height: 100%; overflow: hidden; border-radius: 2.6rem; border: .6rem solid #16181a; background: #16181a; box-shadow: 0 0 0 2px #8d9488, 0 40px 80px rgb(0 0 0 / .4); }
+.phone { --h: min(86svh, 150vw); position: absolute; left: 50%; top: 51.5%; height: var(--h); aspect-ratio: 9 / 17.4; margin: calc(var(--h) / -2) 0 0 calc(var(--h) * -9 / 34.8); transform: scale(.8); will-change: transform; transform-style: preserve-3d; }
+.phone .card { height: 100%; overflow: hidden; border-radius: 2.6rem; border: .6rem solid #16181a; background: #16181a; box-shadow: 0 0 0 2px #8d9488, 0 1.25rem 2.5rem rgb(0 0 0 / .35); }
 .card canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mid canvas { background: url("media/hero.jpg") 1.9% 0 / auto 100%; } /* the first film's still, until main.js paints it */
 .phone figcaption { position: absolute; top: 100%; width: 100%; padding-top: .9rem; text-align: center; color: var(--ink); font-weight: 700; font-size: 1.25rem; opacity: 0; }
@@ -62,38 +65,41 @@ nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-dec
 .motion { position: absolute; right: var(--edge); bottom: calc(var(--under) + 2.25rem); min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; opacity: 0; visibility: hidden; }
 .motion[hidden] { display: none; }
 
-.next { display: grid; place-items: center; min-height: 120vh; padding: 20vh var(--edge); background: var(--pale); color: var(--ink); }
-.fill { max-width: 15em; font-size: clamp(2.25rem, 5.6vw, 6rem); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
+.next { position: relative; display: grid; justify-items: center; margin-top: -1px; padding: min(18vh, 11rem) var(--edge) min(12vh, 7rem); background: var(--pale); color: var(--ink); }
+.fill { max-width: 14em; font: 400 clamp(2.5rem, 6vw, 6.5rem)/1.08 Abril, Georgia, serif; letter-spacing: -.01em; }
 
 /* Work */
 .work { margin-top: -1px; background: var(--pale); color: var(--ink); } /* -1px: no hairline where the two pale sections meet */
-.lead { padding: 8rem var(--edge) 3.5rem; }
+.lead { padding: 5rem var(--edge) 4.5rem; }
 .lead p { margin-top: 1.25rem; font-size: 1.375rem; }
-.panel { padding: 6.5rem var(--edge) 3rem; border-radius: 2.5rem 2.5rem 0 0; }
+.panel { padding: 6rem var(--edge); overflow: clip; }
 .ink { background: var(--ink); color: var(--white); }
 .leaf { background: var(--leaf); color: var(--ink); }
 .white { background: var(--white); color: var(--ink); }
-.inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 4vw; perspective: 1500px; }
-.upright .inner { padding-right: 7vw; }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 4vw; }
+.upright .inner { padding-inline: 0 7vw; }
+.panel:nth-child(4n + 3) .inner { flex-direction: row-reverse; padding-inline: 7vw 0; }
 .about { flex: 1; min-width: 0; }
-.about h3 { font: 400 min(var(--size), 40vh)/1.06 Anton, Impact, sans-serif; letter-spacing: -.01em; }
+.about h3 { padding-bottom: .12em; font: 400 var(--size)/1 Abril, Georgia, serif; letter-spacing: -.015em; }
 .about p { max-width: 22em; margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.35; }
-.device { flex: none; border: .6rem solid #16181a; border-radius: 2.4rem; background: #16181a; box-shadow: 0 0 0 2px #8d9488, 0 36px 70px rgb(0 0 0 / .3); will-change: transform; }
+.player { flex: none; perspective: 1300px; }
+.device { width: max-content; margin-inline: auto; border: .6rem solid #16181a; border-radius: 2.4rem; background: #16181a; box-shadow: 0 0 0 2px #8d9488, 0 36px 70px rgb(0 0 0 / .3); will-change: transform; }
 .film { position: relative; overflow: hidden; border-radius: 1.8rem; background: #000; }
-.upright .film { height: min(74vh, 46rem); aspect-ratio: 9 / 16; }
+.upright .film { height: min(76vh, 46rem); aspect-ratio: 9 / 16; }
 .wide .device { border-radius: 1.5rem; }
 .wide .film { width: min(53vw, 110vh); aspect-ratio: 16 / 9; border-radius: .95rem; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.play { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; }
-.play:focus-visible { outline: 4px solid var(--white); outline-offset: -10px; border-radius: 1.8rem; }
-/* The button is the logo's triangle, turned to point right. */
-.play::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: url("play.svg") 56% 50% / 1.9rem no-repeat var(--white); transform: translate(-50%, -50%); transition: transform .2s var(--out), background-color .2s ease; }
-.wide .play::before { left: 91%; top: 85%; width: 4.75rem; height: 4.75rem; } /* clear of logos and names in the middle */
-video[controls] + .play { display: none; }
+.film video { cursor: pointer; }
+/* Paused: the logo's triangle, turned to point right. */
+.film::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: url("play.svg") 56% 50% / 1.9rem no-repeat var(--white); transform: translate(-50%, -50%) scale(.8); opacity: 0; pointer-events: none; transition: transform .2s var(--out), opacity .2s ease; }
+.film.paused::after { transform: translate(-50%, -50%); opacity: 1; }
+.keys { display: flex; justify-content: center; gap: .625rem; margin-top: 1.25rem; }
+.keys button { min-width: 6rem; min-height: 2.75rem; padding: 0 1.25rem; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform .16s var(--out); }
+.keys button:active { transform: scale(.96); }
 
 /* Services */
-.clients { padding: 4rem var(--edge) 9rem; background: var(--pale); color: var(--ink); overflow: clip; }
+.clients { padding: 7rem var(--edge) 8rem; background: var(--pale); color: var(--ink); overflow: clip; }
 .clients ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem 1.75rem; margin-top: 4rem; padding: 0; list-style: none; perspective: 1600px; }
 .clients li { will-change: transform; }
 .clients a { display: block; color: inherit; text-decoration: none; transition: transform .16s var(--out); }
@@ -101,7 +107,7 @@ video[controls] + .play { display: none; }
 .clients strong { display: block; margin-top: .9rem; font-size: 1.25rem; line-height: 1.25; }
 .clients span { display: block; margin-top: .2rem; overflow-wrap: anywhere; line-height: 1.3; }
 .clients a[href]:active { transform: scale(.97); }
-.services { position: relative; padding: 11rem 0 9rem; overflow: clip; }
+.services { position: relative; padding: 8rem 0; overflow: clip; background: var(--ink); }
 .services h2 { padding-inline: var(--edge); }
 .service { margin-top: 7.5rem; padding-inline: var(--edge); }
 .service h3 { color: var(--leaf); font: 400 15.5vw/1.1 Anton, Impact, sans-serif; white-space: nowrap; will-change: transform; }
@@ -109,9 +115,9 @@ video[controls] + .play { display: none; }
 .service:nth-of-type(even) { display: flex; flex-direction: column; align-items: flex-end; }
 
 /* Contact */
-.contact { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding-top: 7rem; overflow: clip; background: var(--leaf); color: var(--ink); }
+.contact { padding-top: 7rem; overflow: clip; background: var(--leaf); color: var(--ink); }
 .ask { padding-inline: var(--edge); }
-.ask h2 { margin-bottom: 2.25rem; font-size: clamp(2.75rem, 5.6vw, 6.5rem); }
+.ask h2 { max-width: 11em; margin-bottom: 2.25rem; font-size: clamp(2.75rem, 7.4vw, 8rem); }
 .ask .btn { background: var(--ink); color: var(--white); }
 .insta { display: inline-flex; align-items: center; min-height: 3.5rem; margin-left: 1.75rem; font-weight: 700; text-underline-offset: .3em; text-decoration-thickness: 2px; }
 .contact .word { margin-top: 2.5rem; font-size: 31vw; }
@@ -123,15 +129,14 @@ video[controls] + .play { display: none; }
   .ask .btn:hover { background: var(--white); color: var(--ink); }
   nav a:hover, .motion:hover, .clients a:hover span { text-decoration: underline; text-underline-offset: .3em; }
   nav a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--leaf); }
-  .play:hover::before { transform: translate(-50%, -50%) scale(1.06); background-color: var(--leaf); }
+  .keys button:hover { text-decoration: underline; text-underline-offset: .3em; }
 }
-.play:active::before { transform: translate(-50%, -50%) scale(.95); }
 
 @media (max-aspect-ratio: 1/1) {
   .scene .word { align-items: flex-start; padding-top: 11vh; }
   .founder { --h: 76lvh; }
   .founder img { -webkit-mask-image: linear-gradient(#000 62%, rgb(0 0 0 / .3) 76%); mask-image: linear-gradient(#000 62%, rgb(0 0 0 / .3) 76%); } /* dims the jacket behind the text */
-  .phone { --h: 50svh; top: 49%; }
+  .phone { --h: min(72svh, 142vw); top: 50%; }
   .phone .card { border-radius: 2rem; border-width: .45rem; }
   .phone.left figcaption, .phone.right figcaption { display: none; }
   .say { bottom: calc(var(--under) + 4rem); }
@@ -139,35 +144,41 @@ video[controls] + .play { display: none; }
   .motion { right: auto; left: var(--edge); bottom: calc(var(--under) + .75rem); }
   .name { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .6rem; bottom: calc(var(--under) + 1rem); font-size: 1rem; }
   .name strong { font-size: 1.5rem; }
-  .lead { padding-top: 5rem; }
-  .panel { padding: 5.5rem var(--edge) 1.5rem; border-radius: 1.75rem 1.75rem 0 0; }
-  .inner, .upright .inner { flex-direction: column; justify-content: center; align-items: stretch; gap: 1.5rem; padding: 0; }
+  .next { padding-block: 4.5rem 3rem; }
+  .fill { font-size: 11.4vw; }
+  h2 { font-size: 12.4vw; }
+  .lead { padding-block: 3rem; }
+  .panel { padding-block: 4rem; }
+  .panel .inner, .panel:nth-child(n) .inner { flex-direction: column; align-items: stretch; gap: 1.75rem; padding: 0; }
   .about { flex: none; }
-  .about h3 { font-size: min(var(--small), 13vh); }
-  .about p { margin-top: .5rem; font-size: 1.125rem; }
-  .device { align-self: center; border-width: .45rem; }
-  .upright .film { height: min(54svh, 140vw); }
+  .about h3 { font-size: var(--small); }
+  .about p { margin-top: .9rem; font-size: 1.125rem; }
+  .player { align-self: center; }
+  .device { border-width: .45rem; }
+  .upright .film { height: min(68svh, 138vw); }
   .wide .film { width: calc(100vw - 2 * var(--edge) - .9rem); }
-  .clients { padding-bottom: 6rem; }
+  .clients { padding-block: 4.5rem; }
   .clients ul { grid-template-columns: repeat(2, 1fr); gap: 1.75rem .9rem; margin-top: 2.5rem; }
   .clients img { border-radius: .9rem; }
   .clients li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* a ninth tile fills its row */
   .clients li:last-child:nth-child(odd) img { aspect-ratio: 3 / 1; object-fit: cover; }
   .clients strong { font-size: 1.0625rem; }
   .clients span { font-size: .9375rem; }
-  .services { padding-block: 7rem 6rem; }
-  .service { margin-top: 5rem; }
-  .ask h2 { font-size: clamp(2.75rem, 13vw, 7rem); }
+  .services { padding-block: 4.5rem; }
+  .service { margin-top: 3.5rem; }
+  .contact { padding-top: 4.5rem; }
+  .ask h2 { font-size: 13.4vw; }
 }
+/* A phone with "Desktop site" switched on says it is 980 wide. Everything is sized in rem, so this scales the phone layout up to fit. */
+@media (max-aspect-ratio: 3/5) and (min-width: 700px) { html { font-size: calc(100vw / 26); } }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-aspect-ratio: 3/5) {
   .bar { width: calc(100% - 1.5rem); top: .75rem; justify-content: space-between; padding-left: .9rem; }
   .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .insta { margin-left: 0; display: flex; }
 }
-@media (max-width: 480px) {
+@media (max-width: 480px), (max-aspect-ratio: 3/5) {
   nav [href="#contact"] { display: none; } /* no room; the WhatsApp button is always in the bar */
-  .wide .play::before { width: 3.5rem; height: 3.5rem; background-size: 1.25rem; left: 88%; top: 80%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -192,12 +203,6 @@ video[controls] + .play { display: none; }
   @keyframes turn { 0%, 12% { rotate: y 0deg; } 24%, 62% { rotate: y 180deg; } 74%, 100% { rotate: y 360deg; } }
   @keyframes settle { from { opacity: 0; transform: translateY(24px); } }
 }
-/* Panels stack and slide over each other. main.js uses the same conditions and the same 60vh gap. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-  .stack { display: flex; flex-direction: column; gap: 60vh; gap: 60lvh; }
-  .stack::after { content: ""; height: 1px; margin-bottom: -1px; }
-  .panel { position: sticky; top: 0; flex: none; height: 100vh; height: 100lvh; will-change: transform; transform-origin: 50% 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   .scene { height: 100vh; height: 100svh; }
   .phones, .motion { display: none; }
@@ -205,7 +210,7 @@ video[controls] + .play { display: none; }
 @media (max-height: 499px) and (min-aspect-ratio: 1/1) { /* a phone held sideways */
   .founder img { -webkit-mask-image: linear-gradient(#000 64%, rgb(0 0 0 / .3) 78%); mask-image: linear-gradient(#000 64%, rgb(0 0 0 / .3) 78%); }
   .scene .word { font-size: min(24vw, 50vh); padding-bottom: 0; }
-  .phone { --h: 66svh; top: 48%; }
+  .phone { --h: 66svh; top: 51%; }
   .phone .card { border-radius: 1.4rem; border-width: .35rem; }
   .say { display: flex; align-items: center; gap: 1.25rem; bottom: calc(var(--under) + .75rem); }
   .say p { max-width: 14em; margin: 0; font-size: 1rem; order: 1; }
