@@ -1,0 +1,219 @@
+@font-face {
+  font-family: "Mona Sans";
+  src: url("fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --white: #f5f8f1;
+  --mist: #a9b4bd;
+  --blue: #2f6bff;
+  --pistachio: #b5d98a;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font: 400 1.0625rem/1.5 "Mona Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: hidden;
+}
+
+.stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  padding: 1.5rem var(--edge);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 650;
+  font-stretch: 112%;
+  text-decoration: none;
+}
+.brand img { height: 2.25rem; width: auto; }
+
+.quiet {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--mist);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.quiet:hover { color: var(--white); }
+.quiet[hidden] { display: none; }
+
+.pitch { position: absolute; left: var(--edge); bottom: clamp(2rem, 7vh, 4.5rem); max-width: 46rem; }
+
+h1 {
+  max-width: 11em;
+  font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: .98;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.pitch p { max-width: 25em; margin: 1.5rem 0 1.75rem; color: var(--mist); font-size: 1.1875rem; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: .375rem;
+  background: var(--pistachio);
+  color: var(--black);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.cta:hover { background: var(--white); }
+
+.motion { position: absolute; right: var(--edge); bottom: 1.25rem; font-size: .9375rem; }
+
+nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+
+h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 720; font-stretch: 112%; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+
+/* Work. Stacked by default; .rolls is the sideways timeline on wide screens. */
+.track { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4.5rem 6vw; padding: 6rem var(--edge); }
+.lead { flex: 1 0 100%; }
+.lead p { margin-top: 1rem; color: var(--mist); }
+
+.clip { --lit: 1; width: min(100%, 22rem); }
+.clip.wide { width: min(100%, 44rem); }
+.film { position: relative; overflow: hidden; border-radius: .875rem; background: #0b0f1c; }
+.clip.tall .film { aspect-ratio: 9 / 16; }
+.clip.wide .film { aspect-ratio: 16 / 9; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: calc(.5 + .5 * var(--lit)); }
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--beam);
+  mix-blend-mode: color;
+  opacity: calc(1 - var(--lit));
+  pointer-events: none;
+}
+.clip.playing { --lit: 1 !important; }
+.clip h3 { margin-top: 1.25rem; font-size: 1.5rem; font-weight: 680; font-stretch: 112%; line-height: 1.15; }
+.clip p { margin-top: .375rem; max-width: 26em; color: var(--mist); }
+
+.play { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; cursor: pointer; }
+.play:focus-visible { outline-offset: -6px; }
+/* The button is the logo's triangle, turned to point right. */
+.play::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: url("play.svg") 56% 50% / 1.6rem no-repeat var(--white);
+  transform: translate(-50%, -50%);
+  transition: transform .25s, background-color .25s;
+}
+.play:hover::before { transform: translate(-50%, -50%) scale(1.12); background-color: var(--pistachio); }
+video[controls] + .play { display: none; }
+
+.more { font-size: 1.5rem; font-weight: 680; font-stretch: 112%; text-underline-offset: .25em; text-decoration-thickness: 2px; text-decoration-color: var(--pistachio); }
+.more:hover { color: var(--pistachio); }
+
+.work.rolls { position: relative; height: 100vh; overflow: clip; display: flex; align-items: center; }
+.rolls::before { /* playhead */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 2px;
+  background: var(--white);
+  box-shadow: 0 0 22px 4px rgb(47 107 255 / .8);
+}
+.rolls .track { position: relative; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; width: max-content; gap: 7vw; padding-block: 0; padding-right: 22vw; }
+.rolls .lead, .rolls .more { align-self: center; }
+.rolls .lead { flex: none; width: min(30vw, 26rem); }
+.rolls .clip { flex: none; width: calc(64vh * 9 / 16); background: var(--black); /* hides the playhead behind the caption */ }
+.rolls .clip.wide { width: calc(64vh * 16 / 9); }
+.rolls .film { height: 64vh; }
+.rolls .more { flex: none; }
+
+/* Services */
+.services { padding: 9rem var(--edge) 5rem; }
+.service { margin-top: 5.5rem; }
+.service h3 {
+  color: var(--beam);
+  font-size: 6.4vw;
+  font-weight: 720;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.service p { margin: 1.25rem 0 0; max-width: 32em; font-size: 1.25rem; color: var(--white); }
+
+/* Contact: the beams come back together at the mark. */
+.contact { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 var(--edge) 4rem; }
+.gather { flex: 1; width: calc(100% + 2 * var(--edge)); min-height: 16rem; filter: blur(5px); }
+.contact img { margin-top: -.5rem; width: 7rem; height: auto; }
+.contact h2 { max-width: 13em; margin: 2.25rem 0 2rem; font-size: clamp(2.25rem, 5.4vw, 5rem); }
+.contact .quiet { margin-top: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero { display: flex; flex-direction: column; }
+  .stage { position: static; flex: 1; height: 0; min-height: 0; }
+  .bar { padding-block: 1rem; justify-content: space-between; }
+  .pitch { position: static; max-width: none; padding: .5rem var(--edge) 4.25rem; }
+  .pitch p { margin: 1rem 0 1.25rem; font-size: 1.0625rem; }
+  h1 { font-size: clamp(2.25rem, min(10.5vw, 6.5vh), 4.5rem); }
+  .motion { right: auto; left: var(--edge); bottom: .75rem; }
+  .clip.tall { width: 78%; max-width: 24rem; }
+  .clip.tall:nth-of-type(4n + 1) { margin-right: auto; }
+  .clip.tall:nth-of-type(4n + 3) { margin-left: auto; }
+  .services { padding-block: 6rem 4rem; }
+  .service { margin-top: 4rem; }
+  .service h3 { font-size: 11.2vw; }
+  .service h3 span { display: block; }
+  .service p { font-size: 1.125rem; }
+}
+
+@media (max-width: 480px) {
+  .brand { gap: .5rem; white-space: nowrap; }
+  .brand img { height: 1.9rem; }
+  .brand, .bar .quiet { font-size: .9375rem; }
+  nav { gap: .875rem; }
+  nav [href="#services"] { display: none; } /* no room; it sits right after Work */
+}
